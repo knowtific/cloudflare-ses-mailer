@@ -1,0 +1,20 @@
+{
+  "name": "mailer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "setup": "node scripts/deploy.mjs --with-secrets",
+    "deploy": "node scripts/deploy.mjs",
+    "types": "wrangler types --strict-vars=false",
+    "typecheck": "npm run types && tsc --noEmit",
+    "admin": "node --env-file=.env scripts/admin.mjs"
+  },
+  "dependencies": {
+    "aws4fetch": "^1.0.20"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "wrangler": "^4.168.0"
+  }
+}

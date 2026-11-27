@@ -1,0 +1,18 @@
+{
+  "name": "cloudflare-ses-mailer",
+  "private": true,
+  "workspaces": [
+    "workers/*",
+    "examples/*"
+  ],
+  "scripts": {
+    "setup": "npm run setup -w mailer && npm run setup -w stripe-notify",
+    "deploy": "npm run deploy -w mailer && npm run deploy -w stripe-notify",
+    "typecheck": "npm run typecheck --workspaces"
+  },
+  "description": "Self-hosted email API (Amazon SES) and Stripe payment notifications on Cloudflare Workers",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "mailer",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  // No database_id: `wrangler deploy` creates the database on first deploy and reuses it after.
+  "d1_databases": [{ "binding": "DB", "database_name": "mailer", "migrations_dir": "migrations" }],
+  // Placeholders only. Real values come from .env and are passed at deploy time (scripts/deploy.mjs).
+  "vars": {
+    "AWS_REGION": "us-east-1",
+    "DEFAULT_FROM": "",
+    "ALLOWED_FROM_DOMAINS": ""
+  },
+  "secrets": {
+    "required": ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "ADMIN_TOKEN"]
+  }
+}

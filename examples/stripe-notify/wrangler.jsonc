@@ -1,0 +1,26 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "stripe-notify",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  // Calls the mailer Worker directly (no API key, no public hop). Deploy the mailer first.
+  "services": [{ "binding": "MAILER", "service": "mailer", "entrypoint": "Mailer" }],
+  // Defaults only. Your values come from .env and are passed at deploy time (scripts/deploy.mjs).
+  "vars": {
+    "TIMEZONE": "UTC",
+    "LOCALE": "en-US",
+    "BRAND_NAME": ""
+  },
+  "secrets": {
+    // NOTIFY_TO: comma-separated recipients.
+    // STRIPE_WEBHOOK_SECRET: comma-separated whsec_... (one per endpoint: test and live).
+    // Optional (not listed so deploys work without it): STRIPE_API_KEY, restricted read-only
+    // keys (rk_test_..., rk_live_...), comma-separated. Typed in src/env.d.ts.
+    "required": ["NOTIFY_TO", "STRIPE_WEBHOOK_SECRET"]
+  }
+}
